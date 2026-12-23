@@ -2,8 +2,7 @@
 
 *Your AI register, in git, with every classification traceable to an article.*
 
-Status: draft for review. No code is written until this document and
-`docs/LEGAL_SOURCES.md` are approved.
+Status: approved on 23 December 2026 and implemented in version 0.1.0.
 
 ## 1. Purpose
 
@@ -136,7 +135,7 @@ A rule:
   title: High-risk use case listed in Annex III
   when:
     all:
-      - {field: use_area, not_in: [none]}
+      - {field: use_area, not_equals: none}
       - any:
           - {field: annex_iii_exemption, equals: none}
           - {field: profiling, equals: true}
@@ -177,11 +176,11 @@ Dates and sources are in `docs/LEGAL_SOURCES.md`.
 
 | Rule id | Tier | Matches when | Article | Applies from |
 |---|---|---|---|---|
-| `prohibited-practice` | prohibited | `prohibited_practice` is one of the Article 5(1)(a) to (h) values | Article 5(1) | 2 February 2025 |
-| `prohibited-practice-2026` | prohibited | `prohibited_practice` is `non_consensual_intimate_content` or `csam` | Article 5(1)(ba), (bb) | 2 December 2026 |
+| `prohibited-<practice>`, one rule per value | prohibited | `prohibited_practice` equals that value | Article 5(1)(a) to (h) | 2 February 2025 |
+| `prohibited-non-consensual-intimate-content`, `prohibited-csam` | prohibited | `prohibited_practice` equals that value | Article 5(1)(ba), (bb) | 2 December 2026 |
 | `high-annex-iii` | high | `use_area` is not `none`, and no Article 6(3) exemption is claimed or the system profiles | Article 6(2) and Annex III | 2 December 2027 |
 | `high-annex-i` | high | `annex_i_safety_component` is true | Article 6(1) and Annex I | 2 August 2028 |
-| `annex-iii-exempt` | minimal | `use_area` is not `none`, an exemption is claimed, no profiling, role is provider | Article 6(3), 6(4), 49(2) | 2 December 2027 |
+| `annex-iii-exempt` | minimal | `use_area` is not `none`, an exemption is claimed, no profiling. Its obligations (Article 6(4), 49(2)) are listed for providers only | Article 6(3) | 2 December 2027 |
 | `transparency-interaction` | transparency | role is provider and `interacts_with_people` | Article 50(1) | 2 August 2026 |
 | `transparency-synthetic-content` | transparency | role is provider and `generates_synthetic_content` | Article 50(2) | 2 August 2026 |
 | `transparency-emotion-biometric` | transparency | role is deployer and `emotion_or_biometric` | Article 50(3) | 2 August 2026 |
@@ -206,7 +205,7 @@ not hold. The tool says so instead of guessing.
 | `gummybear init` | Creates `ai-register/` with `gummybear.yaml` and one commented example system. Refuses to overwrite. |
 | `gummybear add` | Prompts for each field, with the vocabularies as choices. Writes `systems/<id>.yaml`. |
 | `gummybear validate` | Validates every file. Prints file, field and message. Exit code 1 on any error. |
-| `gummybear classify` | Table: system, tier, matched rules, article, obligations. `--explain <id>` for the full trace. `--format json` for scripts. |
+| `gummybear classify` | Table: system, tier, then article, matched rule and obligations of the rules in that tier. `--explain <id>` for the full trace and every obligation. `--format json` for scripts. |
 | `gummybear report` | Writes `register.md` and `register.html` to `--out` (default `./out`). |
 | `gummybear serve` | Local web interface. Needs the `serve` extra. |
 | `gummybear answer <questionnaire.yaml>` | Writes `<name>.answers.md` and `<name>.answers.csv`, with a gaps section. |
@@ -243,7 +242,7 @@ the engine stays free of the clock.
 - After a save the page shows the file path and a reminder to commit. The tool
   never runs git.
 - Binds to `127.0.0.1`. Another `--host` prints a warning that there is no
-  access control.
+  access control. Form posts from another website are refused.
 - No delete. Retiring a system means `status: retired`.
 - Server-rendered Jinja templates, `htmx` vendored in the package, no build
   step. The report and the interface share the base CSS and the system detail

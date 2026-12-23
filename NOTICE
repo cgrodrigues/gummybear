@@ -1,0 +1,17 @@
+Gummybear
+Copyright 2026 Carlos Rodrigues
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It depends on third-party open-source packages (Typer, Pydantic, ruamel.yaml,
+Jinja2, Rich and, for the optional web interface, FastAPI and Uvicorn), which
+are not distributed with this source code and keep their own licenses. The
+full list is in pyproject.toml and uv.lock.
+
+The web interface bundles a copy of htmx (https://htmx.org), which is
+distributed under the Zero-Clause BSD license.
+
+The classification rules quote and refer to Regulation (EU) 2024/1689 and
+Regulation (EU) 2026/1744, published on EUR-Lex (https://eur-lex.europa.eu).
+(c) European Union, 1998-2026. Reuse is authorised under Commission Decision
+2011/833/EU, provided the source is acknowledged.

@@ -1,0 +1,32 @@
+# Working brief for the coding assistant, not part of the project
+CLAUDE_CODE_BRIEF.md
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+
+# Secrets
+.env
+
+# Generated output (regenerate with `gummybear report` and `gummybear answer`)
+/ai-register/
+/out/
+*.log
+
+# Editors, OS and assistants
+.vscode/
+.idea/
+.DS_Store
+.claude/
+.agents/

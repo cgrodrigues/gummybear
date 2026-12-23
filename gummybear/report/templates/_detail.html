@@ -1,0 +1,46 @@
+{#- Detail of one system. Shared by the HTML report and the web interface. -#}
+{% macro tier_badge(tier) %}<span class="badge {{ tier }}">{{ tier | human }}</span>{% endmacro %}
+
+{% macro classification(view, heading="h4") %}
+<{{ heading }}>Indicative classification</{{ heading }}>
+<p>{{ tier_badge(view.tier) }} <span class="small muted">{{ indicative }}</span></p>
+{% if view.classification.needs_legal_review %}<p class="flag">{{ legal_review }}</p>{% endif %}
+{% if view.classification.matched %}
+<{{ heading }}>Matched rules</{{ heading }}>
+<ul class="rules">
+  {% for result in view.classification.matched %}
+  <li>
+    {{ tier_badge(result.rule.tier.value) }} {{ result.rule.title }}
+    <div class="ref"><a href="{{ result.rule.source_url }}" rel="noopener">{{ result.article }}</a>,
+      applies from {{ result.rule.applies_from | longdate }}. Rule <code>{{ result.rule.id }}</code>.</div>
+    {% if result.rule.note %}<div class="ref">{{ result.rule.note }}</div>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">No rule matched.</p>
+{% endif %}
+{% if view.classification.obligations %}
+<{{ heading }}>Obligations for the {{ view.system.role.value }}</{{ heading }}>
+<ul class="obligations">
+  {% for obligation in view.classification.obligations %}
+  <li>{{ obligation.text }} <span class="ref">(<a href="{{ obligation.source_url }}" rel="noopener">{{ obligation.article }}</a>)</span></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}
+
+{% macro system_detail(view, link=None) %}
+<article class="system" id="sys-{{ view.system.id }}" data-system="{{ view.system.id }}">
+  <h3>{% if link %}<a href="{{ link }}">{{ view.system.name }}</a>{% else %}{{ view.system.name }}{% endif %} {{ tier_badge(view.tier) }}</h3>
+  <p class="muted small"><code>{{ view.system.id }}</code>
+    {%- if not view.system.owner %} · <span class="flag">no owner</span>{% endif %}
+    {%- if view.review_overdue %} · <span class="flag">review overdue</span>{% endif %}</p>
+  <dl class="fields">
+    {% for field in view.fields %}
+    <div{% if field.wide %} class="wide"{% endif %}><dt>{{ field.label }}</dt><dd>{{ field.value }}</dd></div>
+    {% endfor %}
+  </dl>
+  {{ classification(view) }}
+</article>
+{% endmacro %}

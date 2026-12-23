@@ -1,0 +1,102 @@
+{%- from "_detail.html" import system_detail, tier_badge -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI register: {{ organisation }}</title>
+<style>
+{% include "base.css" %}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  {% include "logo.svg" %}
+  <div>
+    <h1>AI register: {{ organisation }}</h1>
+    <p>{{ summary.total }} systems. Generated on {{ today | longdate }} with gummybear {{ version }}.</p>
+  </div>
+</header>
+
+<p class="notice">{{ indicative }} Classifications follow the rules of
+{% for pack in packs %}{{ pack.title }} ({{ pack.regulations | join(", ") }}), verified on {{ pack.verified_on | longdate }}{{ "; " if not loop.last }}{% endfor %}.
+Systems in the prohibited or high tier need legal review.</p>
+
+<h2>Summary</h2>
+<dl class="tiles">
+  {% for tier, count in summary.tiers.items() %}
+  <div class="tile {{ tier }}"><dt>{{ tier | human | capitalize }}</dt><dd>{{ count }}</dd></div>
+  {% endfor %}
+  <div class="tile"><dt>No owner</dt><dd>{{ summary.no_owner }}</dd></div>
+  <div class="tile"><dt>Not reviewed in {{ review_period_months }} months</dt><dd>{{ summary.review_overdue }}</dd></div>
+</dl>
+
+<h2>Systems</h2>
+<form class="filters" id="filters" onsubmit="return false">
+  <label class="grow">Search by name <input type="search" id="f-q" autocomplete="off"></label>
+  {% for key, label, options in filters %}
+  <label>{{ label }}
+    <select id="f-{{ key }}"><option value="">All</option>
+      {% for option in options %}<option value="{{ option }}">{{ option | human }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+</form>
+<div class="table-scroll">
+<table id="systems">
+  <thead><tr><th>System</th><th>Tier</th><th>Article</th><th>Owner</th><th>Status</th><th>Source</th><th>Last reviewed</th></tr></thead>
+  <tbody>
+  {% for view in views %}
+    <tr data-system="{{ view.system.id }}" data-name="{{ view.system.name | lower }} {{ view.system.id }}" data-tier="{{ view.tier }}"
+        data-owner="{{ view.system.owner or '(none)' }}" data-status="{{ view.system.status.value }}" data-source="{{ view.system.source.value }}">
+      <td><a href="#sys-{{ view.system.id }}">{{ view.system.name }}</a></td>
+      <td>{{ tier_badge(view.tier) }}</td>
+      <td>{{ view.top_articles | join("; ") }}</td>
+      <td>{% if view.system.owner %}{{ view.system.owner }}{% else %}<span class="flag">none</span>{% endif %}</td>
+      <td>{{ view.system.status.value | human }}</td>
+      <td>{{ view.system.source.value | human }}</td>
+      <td class="nowrap">{% if view.system.last_reviewed %}{{ view.system.last_reviewed }}{% else %}never{% endif %}{% if view.review_overdue %} <span class="flag">overdue</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="empty" id="no-match" hidden>No system matches these filters.</p>
+</div>
+
+<h2>Details</h2>
+{% for view in views %}
+{{ system_detail(view) }}
+{% endfor %}
+
+<footer class="foot">
+  This register is not legal advice. It gives an indicative classification under the EU AI Act only.
+  Source of truth: the YAML files in <code>{{ register_name }}/systems</code>.
+</footer>
+</div>
+<script>
+(function () {
+  var keys = ["tier", "owner", "status", "source"];
+  var q = document.getElementById("f-q");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#systems tbody tr"));
+  function apply() {
+    var text = q.value.trim().toLowerCase(), shown = 0;
+    rows.forEach(function (row) {
+      var ok = !text || row.dataset.name.indexOf(text) !== -1;
+      keys.forEach(function (key) {
+        var wanted = document.getElementById("f-" + key).value;
+        if (wanted && row.dataset[key] !== wanted) { ok = false; }
+      });
+      row.hidden = !ok;
+      var detail = document.getElementById("sys-" + row.dataset.system);
+      if (detail) { detail.hidden = !ok; }
+      if (ok) { shown += 1; }
+    });
+    document.getElementById("no-match").hidden = shown !== 0;
+  }
+  q.addEventListener("input", apply);
+  keys.forEach(function (key) { document.getElementById("f-" + key).addEventListener("change", apply); });
+})();
+</script>
+</body>
+</html>

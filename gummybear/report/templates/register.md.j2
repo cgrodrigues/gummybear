@@ -1,0 +1,54 @@
+# AI register: {{ organisation }}
+
+Generated on {{ today | longdate }} with gummybear {{ version }}.
+
+> {{ indicative }} Rules: {% for pack in packs %}{{ pack.title }} ({{ pack.regulations | join(", ") }}), verified on {{ pack.verified_on | longdate }}{{ "; " if not loop.last }}{% endfor %}. Systems in the prohibited or high tier need legal review.
+
+## Summary
+
+| Measure | Systems |
+|---|---|
+{% for tier, count in summary.tiers.items() -%}
+| Tier: {{ tier | human }} | {{ count }} |
+{% endfor -%}
+| No owner | {{ summary.no_owner }} |
+| Not reviewed in the last {{ review_period_months }} months | {{ summary.review_overdue }} |
+
+## Systems
+
+| System | Tier | Article | Owner | Status | Last reviewed |
+|---|---|---|---|---|---|
+{% for view in views -%}
+| [{{ view.system.name | mdcell }}](#{{ view.system.id }}) | {{ view.tier | human }} | {{ view.top_articles | join("; ") | mdcell }} | {{ (view.system.owner or "none") | mdcell }} | {{ view.system.status.value | human }} | {{ view.system.last_reviewed or "never" }}{{ " (overdue)" if view.review_overdue }} |
+{% endfor %}
+
+## Details
+{% for view in views %}
+<a id="{{ view.system.id }}"></a>
+
+### {{ view.system.name }}
+
+- **Id:** `{{ view.system.id }}`
+- **Indicative classification:** {{ view.tier | human }}{% if view.classification.needs_legal_review %}. {{ legal_review }}{% endif %}
+
+{% for field in view.fields -%}
+- **{{ field.label }}:** {{ field.value }}
+{% endfor %}
+{% if view.classification.matched -%}
+Matched rules:
+
+{% for result in view.classification.matched -%}
+- {{ result.rule.title }} ({{ result.rule.tier.value | human }}). [{{ result.article }}]({{ result.rule.source_url }}), applies from {{ result.rule.applies_from | longdate }}. Rule `{{ result.rule.id }}`.
+{% endfor %}
+{% endif -%}
+{% if view.classification.obligations -%}
+Obligations for the {{ view.system.role.value }}:
+
+{% for obligation in view.classification.obligations -%}
+- {{ obligation.text }} ([{{ obligation.article }}]({{ obligation.source_url }}))
+{% endfor %}
+{% endif -%}
+{% endfor %}
+---
+
+This register is not legal advice. It gives an indicative classification under the EU AI Act only.

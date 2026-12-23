@@ -1,0 +1,35 @@
+# Written for the gummybear project. Not a copy of any third-party questionnaire.
+id: internal-ai-system-intake
+title: Internal AI system intake
+description: >-
+  The questions the governance group asks before a new AI system goes live.
+  One section per question, with every system side by side.
+scope: register
+questions:
+  - id: I1
+    text: What is the status of the system?
+    maps_to: status
+  - id: I2
+    text: Who owns it?
+    maps_to: owner
+  - id: I3
+    text: Does it interact directly with people?
+    maps_to: interacts_with_people
+  - id: I4
+    text: Does it generate synthetic content?
+    maps_to: generates_synthetic_content
+  - id: I5
+    text: Does it process personal or special category data?
+    maps_to: data_categories
+  - id: I6
+    text: Is the intended purpose a use case listed in Annex III?
+    maps_to: use_area
+  - id: I7
+    text: What is the level of human oversight?
+    maps_to: human_oversight.level
+  - id: I8
+    text: What is the indicative EU AI Act tier?
+    maps_to: classification.tier
+  - id: I9
+    text: Which components in our code belong to it?
+    maps_to: components

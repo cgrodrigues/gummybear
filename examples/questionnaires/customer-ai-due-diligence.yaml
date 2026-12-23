@@ -1,0 +1,38 @@
+# Written for the gummybear project. Not a copy of any third-party questionnaire.
+id: customer-ai-due-diligence
+title: Customer AI due diligence
+description: >-
+  Questions a customer typically asks a supplier about each AI system that
+  touches the service or the customer's data.
+scope: system
+questions:
+  - id: Q1
+    text: What does the AI system do, and for what purpose?
+    maps_to: [description, business_purpose]
+  - id: Q2
+    text: Who in your organisation is accountable for the system?
+    maps_to: owner
+  - id: Q3
+    text: Did you build the system or buy it, and from whom?
+    maps_to: [source, vendor]
+  - id: Q4
+    text: Which model does it use, and where is it hosted?
+    maps_to: [model, hosting_region]
+  - id: Q5
+    text: Which categories of data does the system process?
+    maps_to: data_categories
+  - id: Q6
+    text: Which groups of people are affected by its output?
+    maps_to: affected_people
+  - id: Q7
+    text: How do people oversee the system?
+    maps_to: [human_oversight.level, human_oversight.description]
+  - id: Q8
+    text: What is your role under the EU AI Act, and what is the indicative risk tier?
+    maps_to: [role, classification.tier, classification.articles]
+  - id: Q9
+    text: Which obligations follow from that classification?
+    maps_to: classification.obligations
+  - id: Q10
+    text: When was the system last reviewed?
+    maps_to: last_reviewed

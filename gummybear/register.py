@@ -61,9 +61,7 @@ class Register:
 
 
 def issues_from(exc: ValidationError, path: Path) -> list[Issue]:
-    return [
-        Issue(path, ".".join(str(part) for part in error["loc"]), error["msg"]) for error in exc.errors()
-    ]
+    return [Issue(path, ".".join(str(part) for part in error["loc"]), error["msg"]) for error in exc.errors()]
 
 
 def _safe_load(path: Path) -> Any:

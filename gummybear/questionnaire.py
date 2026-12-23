@@ -147,7 +147,8 @@ def render_markdown(questionnaire: Questionnaire, answers: Sequence[Answer], org
         lines += ["| System | Question | Missing in the register |", "|---|---|---|"]
         for gap in gaps:
             fields = ", ".join(f"`{m}`" for m in gap.missing)
-            lines.append(f"| {gap.system_name} (`{gap.system_id}`) | {gap.question.id}. {gap.question.text} | {fields} |")
+            system = f"{gap.system_name} (`{gap.system_id}`)"
+            lines.append(f"| {system} | {gap.question.id}. {gap.question.text} | {fields} |")
     else:
         lines.append("None. Every question was answered from the register.")
     return "\n".join(lines) + "\n"
@@ -157,7 +158,16 @@ def render_csv(questionnaire: Questionnaire, answers: Sequence[Answer]) -> str:
     buffer = StringIO()
     writer = csv.writer(buffer, lineterminator="\n")
     writer.writerow(
-        ["questionnaire", "system_id", "system_name", "question_id", "question", "status", "answer", "missing_fields"]
+        [
+            "questionnaire",
+            "system_id",
+            "system_name",
+            "question_id",
+            "question",
+            "status",
+            "answer",
+            "missing_fields",
+        ]
     )
     for a in answers:
         writer.writerow(

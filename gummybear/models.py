@@ -159,7 +159,7 @@ VALUE_HELP: dict[str, dict[str, str]] = {
         "facial_scraping": "5(1)(e): untargeted scraping of facial images",
         "emotion_inference_work_education": "5(1)(f): infers emotions at work or in education",
         "biometric_categorisation_sensitive": "5(1)(g): deduces race, beliefs, orientation from biometrics",
-        "realtime_remote_biometric_id": "5(1)(h): real-time remote identification in public for law enforcement",
+        "realtime_remote_biometric_id": "5(1)(h): real-time remote identification for law enforcement",
         "non_consensual_intimate_content": "5(1)(ba): intimate or sexually explicit material without consent",
         "csam": "5(1)(bb): child sexual abuse material",
     },
@@ -337,9 +337,7 @@ class Check(BaseModel):
     def _one_operator(self) -> Check:
         operators = self.model_fields_set - {"field"}
         if len(operators) != 1:
-            raise ValueError(
-                "a check needs exactly one of: equals, not_equals, in, not_in, contains"
-            )
+            raise ValueError("a check needs exactly one of: equals, not_equals, in, not_in, contains")
         return self
 
 

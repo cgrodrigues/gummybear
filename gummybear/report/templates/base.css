@@ -118,7 +118,8 @@ form.system-form { display: grid; gap: 1rem; }
 .options { display: grid; gap: .25rem; }
 .required { color: var(--error); }
 .actions { display: flex; gap: .6rem; flex-wrap: wrap; }
-aside.preview { position: sticky; top: 1rem; }
+aside.preview { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+@media (max-width: 60rem) { aside.preview { position: static; max-height: none; } }
 footer.foot { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 [hidden] { display: none !important; }
 @media print { .filters, header.top nav { display: none; } body { background: #fff; } }

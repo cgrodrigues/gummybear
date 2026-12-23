@@ -55,9 +55,7 @@ app = typer.Typer(
 console = Console()
 errors = Console(stderr=True)
 
-PathOption = Annotated[
-    Path, typer.Option("--path", "-p", help="The register folder.", show_default=True)
-]
+PathOption = Annotated[Path, typer.Option("--path", "-p", help="The register folder.", show_default=True)]
 DEFAULT_PATH = Path("ai-register")
 
 TIER_STYLE = {

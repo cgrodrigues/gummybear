@@ -125,6 +125,7 @@ def _show(value: Any) -> str:
 
 def _check(check: Check, data: Mapping[str, Any]) -> Trace:
     value = lookup(data, check.field)
+    expected: Any
     if "equals" in check.model_fields_set:
         operator, expected, matched = "equals", check.equals, value == check.equals
     elif "not_equals" in check.model_fields_set:

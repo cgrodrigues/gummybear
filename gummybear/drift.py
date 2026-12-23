@@ -85,7 +85,12 @@ def read_bom(path: Path) -> list[Component]:
         group = str(raw.get("group") or "").strip()
         full_name = f"{group}/{name}" if group and not name.startswith(group) else name
         components.append(
-            Component(full_name, str(raw.get("version") or ""), str(raw.get("type") or ""), str(raw.get("purl") or ""))
+            Component(
+                full_name,
+                str(raw.get("version") or ""),
+                str(raw.get("type") or ""),
+                str(raw.get("purl") or ""),
+            )
         )
     return components
 

@@ -135,7 +135,7 @@ def parse_submission(
     """
     data: dict[str, Any] = {}
     for form_field in fields:
-        raw = single.get(form_field.name, "")
+        raw = single.get(form_field.name, "").replace("\r\n", "\n")
         if form_field.kind == "checkbox":
             _set(data, form_field.name, form_field.name in single)
         elif form_field.kind == "multiselect":

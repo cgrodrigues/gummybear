@@ -1,0 +1,24 @@
+# A proposal from a vendor pitch. Registered so that the decision is on record.
+id: call-centre-mood-monitor
+name: Call centre mood monitor (proposal)
+description: >-
+  Proposed add-on that infers the emotional state of call centre agents from
+  their voice during calls and reports it to team leads.
+status: planned
+owner: Customer Care team
+business_purpose: Proposed by the vendor to "spot stressed agents early". Under assessment.
+role: deployer
+source: vendor_product
+vendor: VoxSentio Ltd
+data_categories: [personal, special_category]
+affected_people: [employees]
+# Annex III, point 1(c): emotion recognition.
+use_area: biometrics
+annex_iii_point: 1(c)
+# Article 5(1)(f): inferring emotions of people in the workplace.
+prohibited_practice: emotion_inference_work_education
+emotion_or_biometric: true
+human_oversight:
+  level: none
+  description: Not defined. The proposal has not been approved.
+last_reviewed: 2026-12-10

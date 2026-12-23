@@ -1,0 +1,23 @@
+id: marketing-image-generator
+name: Biscuit Studio image generator
+description: >-
+  Internal tool, built on an open-source image model, that generates product
+  pictures for social media posts and the newsletter.
+status: pilot
+# No owner yet: the report lists this system under "no owner".
+business_purpose: Produce campaign pictures without a photo shoot.
+role: provider
+source: open_source_model
+model: stable-diffusion-xl-base-1.0
+hosting_region: EU (on premises)
+data_categories: [public]
+affected_people: [public]
+use_area: none
+generates_synthetic_content: true
+human_oversight:
+  level: approval
+  description: The marketing lead approves every picture before publication.
+components:
+  - diffusers
+  - stable-diffusion-xl-base-1.0
+last_reviewed: 2026-12-01

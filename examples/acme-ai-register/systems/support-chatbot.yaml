@@ -1,0 +1,27 @@
+# Customer support chatbot on the Acme web shop.
+id: support-chatbot
+name: Crumbs, the customer support chatbot
+description: >-
+  Chat widget on the web shop. Answers questions about orders, deliveries and
+  allergens, and hands over to a person when it cannot help.
+status: production
+owner: Customer Care team
+business_purpose: Answer routine customer questions at any hour and shorten the support queue.
+# Acme built the chatbot and runs it under its own name, so Acme is the provider.
+role: provider
+source: in_house
+vendor: Anthropic
+model: claude-sonnet-5-6
+hosting_region: EU (Frankfurt)
+data_categories: [personal]
+affected_people: [customers]
+use_area: none
+interacts_with_people: true
+generates_synthetic_content: true
+human_oversight:
+  level: review
+  description: Agents can read every conversation and take over. A sample is reviewed weekly.
+components:
+  - anthropic
+  - claude-sonnet-5-6
+last_reviewed: 2026-10-14

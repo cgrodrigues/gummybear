@@ -1,0 +1,24 @@
+id: fraud-scoring
+name: Web shop payment fraud scoring
+description: >-
+  Gradient boosted model that scores each web shop order for the risk of
+  payment fraud. High scores are held for manual review.
+status: production
+owner: Finance Operations
+business_purpose: Stop fraudulent orders before the goods are shipped.
+role: provider
+source: in_house
+model: acme/fraud-scorer-xgb
+hosting_region: EU (Frankfurt)
+data_categories: [personal, confidential]
+affected_people: [customers]
+# Annex III, point 5(b) covers credit scoring but excludes AI systems used to
+# detect financial fraud. This system only detects fraud, so no listed use case.
+use_area: none
+human_oversight:
+  level: approval
+  description: An analyst reviews every held order before it is cancelled.
+components:
+  - xgboost
+  - acme/fraud-scorer-xgb
+last_reviewed: 2025-06-30

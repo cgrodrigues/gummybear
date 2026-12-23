@@ -1,0 +1,19 @@
+id: code-assistant
+name: Code assistant for developers
+description: >-
+  Editor plug-in that suggests code and answers questions about the code base.
+status: production
+owner: Platform Engineering
+business_purpose: Speed up routine development work.
+role: deployer
+source: saas_tool
+vendor: Anthropic
+model: Claude Code
+hosting_region: United States
+data_categories: [confidential]
+affected_people: [none]
+use_area: none
+human_oversight:
+  level: approval
+  description: Every change goes through code review before it is merged.
+last_reviewed: 2026-08-11

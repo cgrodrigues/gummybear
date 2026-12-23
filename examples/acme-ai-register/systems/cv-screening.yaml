@@ -1,0 +1,23 @@
+# Bought from a vendor. Nothing of it lives in Acme's code.
+id: cv-screening
+name: TalentSieve CV screening
+description: >-
+  Ranks job applications against the vacancy and proposes a shortlist to the
+  recruiter. Part of the applicant tracking system bought from TalentSieve.
+status: production
+owner: People team
+business_purpose: Reduce the time recruiters spend on a first reading of applications.
+role: deployer
+source: vendor_product
+vendor: TalentSieve GmbH
+hosting_region: EU (Dublin)
+data_categories: [personal]
+affected_people: [public]
+# Annex III, point 4(a): recruitment or selection of natural persons.
+use_area: employment
+annex_iii_point: 4(a)
+profiling: true
+human_oversight:
+  level: approval
+  description: A recruiter decides on every application. The ranking is advice only.
+last_reviewed: 2026-09-02

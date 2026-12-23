@@ -1,0 +1,21 @@
+# Not in any codebase: staff use it in the browser.
+id: staff-chat-assistant
+name: General chat assistant for staff
+description: >-
+  Company subscription to a general-purpose chat assistant. Staff use it to
+  draft text, summarise documents and ask questions.
+status: production
+owner: IT Service Desk
+business_purpose: Help office staff with everyday writing and reading tasks.
+role: deployer
+source: saas_tool
+vendor: Anthropic
+model: Claude (team plan)
+hosting_region: United States
+data_categories: [confidential]
+affected_people: [employees]
+use_area: none
+human_oversight:
+  level: review
+  description: Staff are responsible for what they send out. The acceptable use policy forbids personal data of customers.
+last_reviewed: 2026-11-20

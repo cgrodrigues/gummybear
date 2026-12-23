@@ -1,0 +1,4 @@
+# Register of AI systems of Acme Biscuits Ltd, a fictional company.
+organisation: Acme Biscuits Ltd
+rule_packs: [eu_ai_act]
+review_period_months: 12

@@ -1,0 +1,18 @@
+id: meeting-transcription
+name: Meeting transcription and notes
+description: >-
+  Feature of the video meeting tool that transcribes internal meetings and
+  drafts a summary with action points.
+status: pilot
+owner: IT Service Desk
+business_purpose: Spare people from writing minutes.
+role: deployer
+source: saas_tool
+vendor: NoteNimbus Inc.
+hosting_region: EU (Amsterdam)
+data_categories: [personal, confidential]
+affected_people: [employees]
+use_area: none
+human_oversight:
+  level: review
+  description: The meeting organiser checks the summary before sharing it.

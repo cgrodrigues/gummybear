@@ -1,0 +1,21 @@
+{%- from "_detail.html" import tier_badge -%}
+{% if views %}
+<table>
+  <thead><tr><th>System</th><th>Tier</th><th>Article</th><th>Owner</th><th>Status</th><th>Source</th><th>Last reviewed</th></tr></thead>
+  <tbody>
+  {% for view in views %}
+    <tr>
+      <td><a href="/systems/{{ view.system.id }}">{{ view.system.name }}</a></td>
+      <td>{{ tier_badge(view.tier) }}</td>
+      <td>{{ view.top_articles | join("; ") }}</td>
+      <td>{% if view.system.owner %}{{ view.system.owner }}{% else %}<span class="flag">none</span>{% endif %}</td>
+      <td>{{ view.system.status.value | human }}</td>
+      <td>{{ view.system.source.value | human }}</td>
+      <td class="nowrap">{% if view.system.last_reviewed %}{{ view.system.last_reviewed }}{% else %}never{% endif %}{% if view.review_overdue %} <span class="flag">overdue</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No system matches these filters.</p>
+{% endif %}

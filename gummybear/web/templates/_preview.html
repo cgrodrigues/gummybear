@@ -1,0 +1,11 @@
+{%- from "_detail.html" import classification -%}
+{% if view %}
+{{ classification(view, heading="h4") }}
+<details>
+  <summary class="small">Every rule evaluated</summary>
+  <pre class="trace" tabindex="0">{{ trace }}</pre>
+</details>
+{% else %}
+<p class="muted small">The classification appears here once these fields are valid:</p>
+<ul class="small">{% for name, message in errors.items() %}<li><code>{{ name if name != "__form__" else "form" }}</code>: {{ message }}</li>{% endfor %}</ul>
+{% endif %}

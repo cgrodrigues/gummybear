@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block title %}Systems{% endblock %}
+{% block content %}
+{% if issues %}
+<div class="notice warn" role="alert">
+  <strong>{{ issues | length }} problem(s) in the register files.</strong> The files below are not shown until they are fixed.
+  <ul>{% for issue in issues %}<li><code>{{ issue.path.name }}</code>{% if issue.location %} [{{ issue.location }}]{% endif %}: {{ issue.message }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+<dl class="tiles">
+  {% for tier, count in summary.tiers.items() %}
+  <div class="tile {{ tier }}"><dt>{{ tier | human | capitalize }}</dt><dd>{{ count }}</dd></div>
+  {% endfor %}
+  <div class="tile"><dt>No owner</dt><dd>{{ summary.no_owner }}</dd></div>
+  <div class="tile"><dt>Not reviewed in {{ review_period_months }} months</dt><dd>{{ summary.review_overdue }}</dd></div>
+</dl>
+
+<h2>Systems</h2>
+<form class="filters" method="get" action="/" hx-get="/" hx-target="#results" hx-push-url="true"
+      hx-trigger="change, input changed delay:250ms from:#f-q">
+  <label class="grow">Search by name <input type="search" id="f-q" name="q" value="{{ selected.get('q', '') }}" autocomplete="off"></label>
+  {% for key, label, options in filters %}
+  <label>{{ label }}
+    <select name="{{ key }}"><option value="">All</option>
+      {% for option in options %}<option value="{{ option }}"{% if selected.get(key) == option %} selected{% endif %}>{{ option | human }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+  <noscript><button type="submit">Filter</button></noscript>
+</form>
+<div class="table-scroll" id="results">
+{% include "_table.html" %}
+</div>
+{% endblock %}

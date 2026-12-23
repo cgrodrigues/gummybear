@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AI register{% endblock %}: {{ organisation }}</title>
+<style>
+{% include "base.css" %}
+</style>
+<script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/" aria-label="All systems">{% include "logo.svg" %}</a>
+  <div>
+    <h1>{% block heading %}AI register{% endblock %}</h1>
+    <p>{{ organisation }}</p>
+  </div>
+  <nav>
+    <a class="button" href="/">All systems</a>
+    <a class="button primary" href="/systems/new">Add a system</a>
+  </nav>
+</header>
+{% block content %}{% endblock %}
+<footer class="foot">
+  {{ indicative }} The YAML files in git are the source of truth. This interface has no login:
+  keep it on this computer. gummybear {{ version }}.
+</footer>
+</div>
+</body>
+</html>

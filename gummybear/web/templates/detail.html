@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% from "_detail.html" import system_detail %}
+{% block title %}{{ view.system.name }}{% endblock %}
+{% block heading %}{{ view.system.name }}{% endblock %}
+{% block content %}
+{% if saved %}
+<div class="notice saved" role="status">
+  <strong>Saved</strong> to <code>{{ file_path }}</code>.
+  Git was not touched. Review the change with <code>git diff</code> and commit it.
+</div>
+{% endif %}
+<p class="actions"><a class="button primary" href="/systems/{{ view.system.id }}/edit">Edit this system</a></p>
+{{ system_detail(view) }}
+<h2>Every rule evaluated</h2>
+<p class="muted small">The same trace as <code>gummybear classify --explain {{ view.system.id }}</code>.</p>
+<pre class="trace" tabindex="0">{{ trace }}</pre>
+<p class="muted small">File: <code>{{ file_path }}</code>. To retire a system, set its status to retired. Files are never deleted here.</p>
+{% endblock %}

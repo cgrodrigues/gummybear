@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block title %}{{ "Edit" if editing else "Add a system" }}{% endblock %}
+{% block heading %}{% if editing %}Edit {{ values["name"] or editing }}{% else %}Add a system{% endif %}{% endblock %}
+{% block content %}
+{% if errors %}
+<div class="notice warn" role="alert">
+  <strong>Not saved.</strong> {{ form_error or "Correct the fields marked below." }}
+</div>
+{% endif %}
+<div class="form-layout">
+<form class="system-form" id="system-form" method="post" action="{{ '/systems/' ~ editing ~ '/edit' if editing else '/systems/new' }}" novalidate>
+  <div class="form-grid">
+  {% for field in fields %}
+    {% set value = values[field.name] %}
+    {% set error = errors.get(field.name) %}
+    {% set input_id = "in-" ~ field.name | replace(".", "-") %}
+    {% set described = (input_id ~ "-help ") if field.help else "" %}
+    {% set described = described ~ ((input_id ~ "-error") if error else "") %}
+    <div class="field{{ ' wide' if field.kind in ('textarea', 'lines', 'multiselect') }}{{ ' invalid' if error }}">
+      {% if field.kind == "checkbox" %}
+        <label class="check"><input type="checkbox" id="{{ input_id }}" name="{{ field.name }}" value="true"{% if value %} checked{% endif %}{% if described %} aria-describedby="{{ described | trim }}"{% endif %}> <span><strong>{{ field.label }}</strong></span></label>
+      {% elif field.kind == "multiselect" %}
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend class="label" style="font-weight:600;font-size:.92rem;padding:0">{{ field.label }}</legend>
+          <div class="options">
+          {% for choice in field.choices %}
+            <label class="check"><input type="checkbox" name="{{ field.name }}" value="{{ choice.value }}"{% if choice.value in value %} checked{% endif %}> <span>{{ choice.label | human }}</span></label>
+          {% endfor %}
+          </div>
+        </fieldset>
+      {% else %}
+        <label for="{{ input_id }}">{{ field.label }}{% if field.required %} <span class="required" title="required">*</span>{% endif %}</label>
+        {% set common %}id="{{ input_id }}" name="{{ field.name }}"{% if field.required %} required{% endif %}{% if error %} aria-invalid="true"{% endif %}{% if described %} aria-describedby="{{ described | trim }}"{% endif %}{% endset %}
+        {% if field.kind == "select" %}
+          <select {{ common }}>
+            {% if not value %}<option value="">Choose…</option>{% endif %}
+            {% for choice in field.choices %}<option value="{{ choice.value }}"{% if choice.value == value %} selected{% endif %}>{{ choice.label | human }}</option>{% endfor %}
+          </select>
+        {% elif field.kind in ("textarea", "lines") %}
+          <textarea {{ common }}{% if field.kind == "lines" %} placeholder="One per line"{% endif %}>{{ value }}</textarea>
+        {% elif field.kind == "date" %}
+          <input type="date" {{ common }} value="{{ value }}">
+        {% else %}
+          <input type="text" {{ common }} value="{{ value }}"{% if field.name == "id" and editing %} readonly{% endif %}>
+        {% endif %}
+      {% endif %}
+      {% if field.help %}<span class="help" id="{{ input_id }}-help">{{ field.help }}{% if field.name == "id" and editing %} It cannot be changed here.{% endif %}</span>{% endif %}
+      {% if error %}<span class="error" id="{{ input_id }}-error">{{ error }}</span>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+  <div class="actions">
+    <button class="primary" type="submit">Save</button>
+    <a class="button" href="{{ '/systems/' ~ editing if editing else '/' }}">Cancel</a>
+  </div>
+  <p class="muted small">Saving writes one YAML file. Nothing is committed for you.</p>
+</form>
+<aside class="preview system" aria-live="polite" hx-post="/preview" hx-include="#system-form" hx-target="#preview"
+       hx-trigger="load, change from:#system-form">
+  <h3>Live classification</h3>
+  <div id="preview"><p class="muted small">Needs JavaScript. The classification is also shown after saving.</p></div>
+</aside>
+</div>
+{% endblock %}

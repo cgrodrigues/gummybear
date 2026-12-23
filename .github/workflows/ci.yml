@@ -1,0 +1,125 @@
+# Copyright 2026 Carlos Rodrigues
+# SPDX-License-Identifier: Apache-2.0
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays: new advisories appear without any change to the code
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gitleaks:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the whole history is scanned
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+
+  types:
+    name: Type check (mypy --strict)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      # With the `serve` extra, so that the web interface is checked too.
+      - run: uv sync --frozen --extra serve
+      - run: uv run mypy
+
+  tests:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python }}
+      - run: uv sync --frozen --extra serve
+      # The rules engine must stay above 85% coverage. See the second step.
+      - run: uv run pytest --cov=gummybear --cov-report=term-missing
+      - name: Coverage of the rules engine
+        run: uv run pytest -q --cov=gummybear.rules --cov-fail-under=85 tests/test_rules.py
+
+  core-only:
+    name: Tests without the serve extra
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      # The core CLI must work when FastAPI is not installed.
+      - run: uv sync --frozen
+      - run: uv run pytest -q
+
+  example:
+    name: Example register (the reusable action)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          path: examples/acme-ai-register
+          version: local
+      # The example BOM contains undeclared components on purpose.
+      - name: Drift must be reported on the example
+        run: |
+          if gummybear drift examples/acme-ai-register/bom.cdx.json --path examples/acme-ai-register --fail-on-drift; then
+            echo "expected drift on the example BOM" && exit 1
+          fi
+
+  dependency-audit:
+    name: Dependency audit (pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Export the locked dependencies
+        run: uv export --frozen --no-emit-project --all-extras --format requirements-txt -o requirements.txt
+      - name: Check them against the PyPI advisory database
+        run: uvx pip-audit -r requirements.txt --disable-pip
+
+  vulnerability-check:
+    name: Vulnerability check (bandit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # Medium and high severity findings fail the job.
+      - run: uvx --with "bandit[toml]" bandit -r gummybear -ll

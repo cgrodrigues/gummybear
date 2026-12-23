@@ -1,0 +1,51 @@
+# Copyright 2026 Carlos Rodrigues
+# SPDX-License-Identifier: Apache-2.0
+
+name: Gummybear AI register check
+description: Validate an AI register kept as YAML and, optionally, fail when a CycloneDX file contains AI components that no system declares.
+author: Carlos Rodrigues
+branding:
+  icon: search
+  color: green
+
+inputs:
+  path:
+    description: The register folder.
+    required: false
+    default: ai-register
+  bom:
+    description: Path to a CycloneDX JSON file. When set, `gummybear drift --fail-on-drift` runs on it.
+    required: false
+    default: ""
+  version:
+    description: Version of gummybear to install from PyPI, or `local` to install from the checked-out repository.
+    required: false
+    default: "0.1.0"
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v6
+    - name: Install gummybear
+      shell: bash
+      env:
+        GUMMYBEAR_VERSION: ${{ inputs.version }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        if [ "$GUMMYBEAR_VERSION" = "local" ]; then
+          uv tool install --python 3.12 "$ACTION_PATH"
+        else
+          uv tool install --python 3.12 "gummybear==$GUMMYBEAR_VERSION"
+        fi
+    - name: Validate the register
+      shell: bash
+      env:
+        REGISTER_PATH: ${{ inputs.path }}
+      run: gummybear validate --path "$REGISTER_PATH"
+    - name: Check for undeclared AI components
+      if: inputs.bom != ''
+      shell: bash
+      env:
+        REGISTER_PATH: ${{ inputs.path }}
+        BOM_PATH: ${{ inputs.bom }}
+      run: gummybear drift "$BOM_PATH" --path "$REGISTER_PATH" --fail-on-drift

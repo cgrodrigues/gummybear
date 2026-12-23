@@ -1,0 +1,28 @@
+# Copyright 2026 Carlos Rodrigues
+# SPDX-License-Identifier: Apache-2.0
+
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Gummybear: an AI system register as code, with every classification traceable to an article"
+abstract: >-
+  A small Python command line tool that keeps a company's register of AI
+  systems as YAML files in a git repository, validates them, gives each system
+  an indicative classification under the EU AI Act with deterministic rules
+  that cite the article they come from, and generates a readable register and
+  draft answers to AI governance questionnaires.
+authors:
+  - family-names: Rodrigues
+    given-names: Carlos
+repository-code: "https://github.com/cgrodrigues/gummybear"
+url: "https://github.com/cgrodrigues/gummybear"
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-12-23"
+keywords:
+  - EU AI Act
+  - AI governance
+  - AI register
+  - compliance as code
+  - CycloneDX
+  - AI bill of materials

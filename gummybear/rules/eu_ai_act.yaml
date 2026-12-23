@@ -1,0 +1,391 @@
+# Copyright 2026 Carlos Rodrigues
+# SPDX-License-Identifier: Apache-2.0
+#
+# Indicative classification rules for the EU AI Act.
+#
+# Every rule cites the article it comes from and links to EUR-Lex. The texts
+# and dates were read in the consolidated version named below and in the
+# Official Journal text of Regulation (EU) 2026/1744. See docs/LEGAL_SOURCES.md.
+# What is not covered is listed in docs/UNVERIFIED.md.
+#
+# This file is data. The engine in engine.py contains no legal logic.
+
+pack: eu_ai_act
+title: EU AI Act
+verified_on: 2026-12-23
+regulations:
+  - Regulation (EU) 2024/1689
+  - Regulation (EU) 2026/1744
+consolidated_version: 02024R1689-20260727
+source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727
+
+rules:
+  # --- Prohibited practices: Article 5(1) -----------------------------------
+
+  - id: prohibited-manipulation
+    tier: prohibited
+    title: Manipulative or deceptive techniques that cause significant harm
+    when:
+      {field: prohibited_practice, equals: manipulation}
+    article: Article 5(1)(a)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_5
+    applies_from: 2025-02-02
+    obligations:
+      - text: >-
+          This practice is prohibited. Do not place the system on the market, put it
+          into service or use it. Read the exact scope and the exceptions in the article.
+
+  - id: prohibited-exploiting-vulnerabilities
+    tier: prohibited
+    title: Exploiting vulnerabilities due to age, disability or social or economic situation
+    when:
+      {field: prohibited_practice, equals: exploiting_vulnerabilities}
+    article: Article 5(1)(b)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_5
+    applies_from: 2025-02-02
+    obligations:
+      - text: >-
+          This practice is prohibited. Do not place the system on the market, put it
+          into service or use it. Read the exact scope and the exceptions in the article.
+
+  - id: prohibited-social-scoring
+    tier: prohibited
+    title: Social scoring leading to detrimental or unfavourable treatment
+    when:
+      {field: prohibited_practice, equals: social_scoring}
+    article: Article 5(1)(c)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_5
+    applies_from: 2025-02-02
+    obligations:
+      - text: >-
+          This practice is prohibited. Do not place the system on the market, put it
+          into service or use it. Read the exact scope and the exceptions in the article.
+
+  - id: prohibited-predictive-policing-profiling
+    tier: prohibited
+    title: Predicting criminal offences based solely on profiling
+    when:
+      {field: prohibited_practice, equals: predictive_policing_profiling}
+    article: Article 5(1)(d)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_5
+    applies_from: 2025-02-02
+    obligations:
+      - text: >-
+          This practice is prohibited. Do not place the system on the market, put it
+          into service or use it. Read the exact scope and the exceptions in the article.
+
+  - id: prohibited-facial-scraping
+    tier: prohibited
+    title: Untargeted scraping of facial images to build recognition databases
+    when:
+      {field: prohibited_practice, equals: facial_scraping}
+    article: Article 5(1)(e)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_5
+    applies_from: 2025-02-02
+    obligations:
+      - text: >-
+          This practice is prohibited. Do not place the system on the market, put it
+          into service or use it. Read the exact scope and the exceptions in the article.
+
+  - id: prohibited-emotion-inference-work-education
+    tier: prohibited
+    title: Inferring emotions in the workplace or in education institutions
+    when:
+      {field: prohibited_practice, equals: emotion_inference_work_education}
+    article: Article 5(1)(f)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_5
+    applies_from: 2025-02-02
+    obligations:
+      - text: >-
+          This practice is prohibited. Do not place the system on the market, put it
+          into service or use it. Read the exact scope and the exceptions in the article.
+
+  - id: prohibited-biometric-categorisation-sensitive
+    tier: prohibited
+    title: Biometric categorisation to deduce sensitive characteristics
+    when:
+      {field: prohibited_practice, equals: biometric_categorisation_sensitive}
+    article: Article 5(1)(g)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_5
+    applies_from: 2025-02-02
+    obligations:
+      - text: >-
+          This practice is prohibited. Do not place the system on the market, put it
+          into service or use it. Read the exact scope and the exceptions in the article.
+
+  - id: prohibited-realtime-remote-biometric-id
+    tier: prohibited
+    title: Real-time remote biometric identification in public spaces for law enforcement
+    when:
+      {field: prohibited_practice, equals: realtime_remote_biometric_id}
+    article: Article 5(1)(h)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_5
+    applies_from: 2025-02-02
+    obligations:
+      - text: >-
+          This practice is prohibited. Do not place the system on the market, put it
+          into service or use it. Read the exact scope and the exceptions in the article.
+
+  - id: prohibited-non-consensual-intimate-content
+    tier: prohibited
+    title: Generating intimate or sexually explicit material of an identifiable person without consent
+    when:
+      {field: prohibited_practice, equals: non_consensual_intimate_content}
+    article: Article 5(1)(ba)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_5
+    applies_from: 2026-12-02
+    note: Inserted by Regulation (EU) 2026/1744. Article 5(1a) and (1b) limit the scope of this point.
+    obligations:
+      - text: >-
+          This practice is prohibited. Do not place the system on the market, put it
+          into service or use it. Read the exact scope and the exceptions in the article.
+
+  - id: prohibited-csam
+    tier: prohibited
+    title: Generating or manipulating child sexual abuse material
+    when:
+      {field: prohibited_practice, equals: csam}
+    article: Article 5(1)(bb)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_5
+    applies_from: 2026-12-02
+    note: Inserted by Regulation (EU) 2026/1744. Article 5(1a) and (1b) limit the scope of this point.
+    obligations:
+      - text: >-
+          This practice is prohibited. Do not place the system on the market, put it
+          into service or use it. Read the exact scope and the exceptions in the article.
+
+  # --- High-risk: Article 6 ---------------------------------------------------
+
+  - id: high-annex-iii
+    tier: high
+    title: High-risk use case listed in Annex III
+    when:
+      all:
+        - {field: use_area, not_equals: none}
+        - any:
+            - {field: annex_iii_exemption, equals: none}
+            - {field: profiling, equals: true}
+    article: Article 6(2) and Annex III
+    point_field: annex_iii_point
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#anx_III
+    applies_from: 2027-12-02
+    note: >-
+      Date set by Article 113, third paragraph, point (c)(i), as amended by
+      Regulation (EU) 2026/1744. An Article 6(3) exemption does not apply when the
+      system profiles natural persons.
+    obligations:
+      - text: Ensure the system complies with the requirements of Chapter III, Section 2 (Articles 8 to 15).
+        roles: [provider]
+        article: Article 16(a)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_16
+      - text: Have a quality management system and keep the documentation and the automatically generated logs.
+        roles: [provider]
+        article: Article 16(c), (d) and (e)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_16
+      - text: >-
+          Before placing the system on the market or putting it into service: carry out the
+          conformity assessment, draw up the EU declaration of conformity and affix the CE marking.
+        roles: [provider]
+        article: Article 16(f), (g) and (h)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_16
+      - text: >-
+          Register yourself and the system in the EU database. Systems under point 2 of
+          Annex III are registered at national level instead.
+        roles: [provider]
+        article: Article 16(i) and Article 49(1) and (5)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_49
+      - text: Use the system in accordance with its instructions for use.
+        roles: [deployer]
+        article: Article 26(1)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_26
+      - text: Assign human oversight to people who have the competence, training, authority and support needed.
+        roles: [deployer]
+        article: Article 26(2)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_26
+      - text: Where you control the input data, ensure it is relevant and sufficiently representative for the intended purpose.
+        roles: [deployer]
+        article: Article 26(4)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_26
+      - text: >-
+          Monitor the operation of the system. If it may present a risk, inform the provider or
+          distributor and the market surveillance authority and suspend its use. Report serious incidents.
+        roles: [deployer]
+        article: Article 26(5)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_26
+      - text: Keep the automatically generated logs that are under your control for at least six months.
+        roles: [deployer]
+        article: Article 26(6)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_26
+      - text: >-
+          If you are an employer and the system is used at the workplace, inform the workers'
+          representatives and the affected workers before putting it into service or using it.
+        roles: [deployer]
+        article: Article 26(7)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_26
+      - text: >-
+          If the system makes or assists in making decisions related to natural persons,
+          inform those persons that they are subject to its use.
+        roles: [deployer]
+        article: Article 26(11)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_26
+      - text: >-
+          Carry out a fundamental rights impact assessment before deploying the system, if you are
+          a body governed by public law or a private entity providing public services, or if the
+          system falls under point 5(b) or 5(c) of Annex III. Not required for point 2 of Annex III.
+        roles: [deployer]
+        article: Article 27(1)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_27
+      - text: Meet the obligations of importers of high-risk AI systems.
+        roles: [importer]
+        article: Article 23
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_23
+      - text: Meet the obligations of distributors of high-risk AI systems.
+        roles: [distributor]
+        article: Article 24
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_24
+
+  - id: high-annex-i
+    tier: high
+    title: Safety component of a product covered by Annex I
+    when:
+      {field: annex_i_safety_component, equals: true}
+    article: Article 6(1) and Annex I
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_6
+    applies_from: 2028-08-02
+    note: >-
+      Date set by Article 113, third paragraph, point (c)(ii), as amended by
+      Regulation (EU) 2026/1744. For products under Section B of Annex I only the
+      provisions named in Article 2(2) apply.
+    obligations:
+      - text: Ensure the system complies with the requirements of Chapter III, Section 2 (Articles 8 to 15).
+        roles: [provider]
+        article: Article 16(a)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_16
+      - text: Follow the conformity assessment procedure required by the product legislation listed in Annex I.
+        roles: [provider]
+        article: Article 16(f) and Article 43(3)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_43
+      - text: Meet the obligations of deployers of high-risk AI systems.
+        roles: [deployer]
+        article: Article 26
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_26
+      - text: Meet the obligations of importers of high-risk AI systems.
+        roles: [importer]
+        article: Article 23
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_23
+      - text: Meet the obligations of distributors of high-risk AI systems.
+        roles: [distributor]
+        article: Article 24
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_24
+
+  - id: annex-iii-exempt
+    tier: minimal
+    title: Annex III use case that is not high-risk under Article 6(3)
+    when:
+      all:
+        - {field: use_area, not_equals: none}
+        - {field: annex_iii_exemption, not_equals: none}
+        - {field: profiling, equals: false}
+    article: Article 6(3)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_6
+    applies_from: 2027-12-02
+    note: The exemption is the provider's own assessment. An authority can ask to see it.
+    obligations:
+      - text: >-
+          Document the assessment that the system is not high-risk before placing it on the
+          market or putting it into service. Provide it to national competent authorities on request.
+        roles: [provider]
+        article: Article 6(4)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_6
+      - text: Register yourself and the system in the EU database.
+        roles: [provider]
+        article: Article 49(2)
+        source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_49
+
+  # --- Transparency: Article 50 ----------------------------------------------
+
+  - id: transparency-interaction
+    tier: transparency
+    title: AI system that interacts directly with people
+    when:
+      all:
+        - {field: role, equals: provider}
+        - {field: interacts_with_people, equals: true}
+    article: Article 50(1)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_50
+    applies_from: 2026-08-02
+    obligations:
+      - text: >-
+          Design the system so that people are informed that they are interacting with an AI
+          system, unless this is obvious from the context.
+        article: Article 50(1)
+      - text: >-
+          Give the information in a clear and distinguishable manner, at the latest at the first
+          interaction, and in line with accessibility requirements.
+        article: Article 50(5)
+
+  - id: transparency-synthetic-content
+    tier: transparency
+    title: AI system that generates synthetic audio, image, video or text
+    when:
+      all:
+        - {field: role, equals: provider}
+        - {field: generates_synthetic_content, equals: true}
+    article: Article 50(2)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_50
+    applies_from: 2026-08-02
+    note: >-
+      Systems placed on the market before 2 August 2026 have until 2 December 2026
+      to comply (Article 111(4), added by Regulation (EU) 2026/1744).
+    obligations:
+      - text: >-
+          Mark the outputs in a machine-readable format so that they are detectable as
+          artificially generated or manipulated.
+        article: Article 50(2)
+
+  - id: transparency-emotion-biometric
+    tier: transparency
+    title: Emotion recognition or biometric categorisation system
+    when:
+      all:
+        - {field: role, equals: deployer}
+        - {field: emotion_or_biometric, equals: true}
+    article: Article 50(3)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_50
+    applies_from: 2026-08-02
+    obligations:
+      - text: >-
+          Inform the natural persons exposed to the system of its operation, and process
+          personal data in accordance with Union data protection law.
+        article: Article 50(3)
+
+  - id: transparency-deep-fake
+    tier: transparency
+    title: Deep fakes, or generated text published to inform the public
+    when:
+      all:
+        - {field: role, equals: deployer}
+        - {field: publishes_deep_fake_or_public_interest_text, equals: true}
+    article: Article 50(4)
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_50
+    applies_from: 2026-08-02
+    obligations:
+      - text: Disclose that the content has been artificially generated or manipulated.
+        article: Article 50(4)
+
+  # --- All systems -------------------------------------------------------------
+
+  - id: ai-literacy
+    tier: minimal
+    title: AI literacy of staff
+    when:
+      {field: role, in: [provider, deployer]}
+    article: Article 4
+    source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727#art_4
+    applies_from: 2025-02-02
+    note: Wording as replaced by Regulation (EU) 2026/1744. No specific level of literacy has to be guaranteed.
+    obligations:
+      - text: >-
+          Take measures to support the development of AI literacy of staff and other people
+          who operate or use the system on your behalf.
+        article: Article 4(1)

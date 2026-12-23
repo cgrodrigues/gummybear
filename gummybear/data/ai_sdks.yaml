@@ -1,0 +1,37 @@
+# Copyright 2026 Carlos Rodrigues
+# SPDX-License-Identifier: Apache-2.0
+#
+# Library names that `gummybear drift` treats as AI components when they appear
+# in a CycloneDX file. Components of type `machine-learning-model` always count.
+# The list is short on purpose: the scanners decide what is in the code,
+# gummybear only needs to recognise what they report.
+libraries:
+  - anthropic
+  - openai
+  - cohere
+  - mistralai
+  - google-generativeai
+  - google-genai
+  - litellm
+  - ollama
+  - langchain
+  - langchain-core
+  - langgraph
+  - llama-index
+  - haystack-ai
+  - transformers
+  - sentence-transformers
+  - diffusers
+  - huggingface-hub
+  - torch
+  - tensorflow
+  - keras
+  - jax
+  - onnxruntime
+  - scikit-learn
+  - xgboost
+  - lightgbm
+  - catboost
+  - spacy
+  - "@anthropic-ai/sdk"
+  - "@langchain/core"

@@ -1,11 +1,17 @@
 name: Release
 
 # Publishes to PyPI when a GitHub release is published.
+# Can also be started by hand for an existing tag.
 # Uses PyPI trusted publishing (OpenID Connect), so no API token is stored.
 
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to build and publish, for example v0.1.0
+        required: true
 
 permissions:
   contents: read
@@ -16,10 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
       - uses: astral-sh/setup-uv@v6
       - name: Check that the tag matches the package version
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           version="$(uv run --no-project python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")"
           if [ "v${version}" != "${TAG}" ]; then
